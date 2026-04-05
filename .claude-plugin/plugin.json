@@ -1,0 +1,21 @@
+{
+  "name": "claude-phd-panel",
+  "version": "1.0.0",
+  "description": "Academic expert perspectives for any codebase — CS, Database, Statistics, Data Science, Distributed Systems, PL Theory reviews",
+  "author": {
+    "name": "Fumikazu Kiyota",
+    "url": "https://github.com/JFK"
+  },
+  "repository": "https://github.com/JFK/claude-phd-panel-plugin",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "algorithms",
+    "database",
+    "statistics",
+    "data-science",
+    "distributed-systems",
+    "type-theory"
+  ],
+  "commands": ["./commands/"]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-phd-panel",
+  "description": "Academic expert analysis skills — CS, Database, Statistics, Data Science, Distributed Systems, PL Theory perspectives for any codebase",
+  "owner": {
+    "name": "Fumikazu Kiyota",
+    "email": "fumikazu.kiyota@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "claude-phd-panel",
+      "source": "./",
+      "version": "1.0.0",
+      "category": "code-quality"
+    }
+  ]
+}
