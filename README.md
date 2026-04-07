@@ -55,6 +55,11 @@ Run PhD Panel commands alongside [Claude C-Suite](https://github.com/JFK/claude-
 /claude-phd-panel:db                   # DB PhD validates with academic rigor
 ```
 
+## Related plugins
+
+- **[claude-c-suite-plugin](https://github.com/JFK/claude-c-suite-plugin)** — Executive perspectives (CEO/CTO/CSO/CFO/CMO/CLO/etc.) for code review. C-Suite commands automatically incorporate PhD Panel findings when run in the same session.
+- **[expert-craft-plugin](https://github.com/JFK/expert-craft-plugin)** — Create your own custom domain experts via interactive dialogue. Pairs naturally with PhD Panel and C-Suite for project-specific reviews.
+
 ## Design Principles
 
 - **Analysis only** — Commands recommend actions but never execute changes
