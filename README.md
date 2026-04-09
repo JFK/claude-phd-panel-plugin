@@ -1,6 +1,6 @@
 # Claude PhD Panel Plugin
 
-Academic expert perspectives for any codebase. Six specialized review commands that analyze your project from different research domain viewpoints.
+Academic expert perspectives for any codebase. Seven specialized review commands that analyze your project from different research domain viewpoints.
 
 ## Commands
 
@@ -12,6 +12,7 @@ Academic expert perspectives for any codebase. Six specialized review commands t
 | `/ds` | Data Science PhD | ML pipelines, feature engineering, model evaluation |
 | `/dist-sys` | Distributed Systems PhD | Consensus, fault tolerance, partition handling |
 | `/pl` | PL Theory PhD | Type safety, abstraction design, error handling patterns |
+| `/sec` | Security & Cryptography PhD | Primitive selection, protocol safety, key management, side channels |
 
 ## Installation
 
@@ -44,6 +45,7 @@ Ask any PhD a direct question — they'll answer from their academic perspective
 /claude-phd-panel:ds Is there data leakage in our feature pipeline?
 /claude-phd-panel:dist-sys Can this service handle network partitions?
 /claude-phd-panel:pl Should we use generics here or concrete types?
+/claude-phd-panel:sec Is HS256 safe for our JWT use case?
 ```
 
 ### Cross-referencing with C-Suite
@@ -54,6 +56,35 @@ Run PhD Panel commands alongside [Claude C-Suite](https://github.com/JFK/claude-
 /claude-c-suite:cto                    # CTO flags DB performance concern
 /claude-phd-panel:db                   # DB PhD validates with academic rigor
 ```
+
+#### Worked example: validating a CTO concern with academic rigor
+
+A typical session combining both plugins:
+
+1. **CTO flags an issue** — `/claude-c-suite:cto` reports that the user
+   profile endpoint is slow under load and recommends caching:
+   > "Profile reads dominate p95 latency. Consider Redis caching with a
+   > 5-minute TTL. Severity: High."
+
+2. **DB PhD validates the diagnosis** — `/claude-phd-panel:db Is caching the
+   right fix here, or is the underlying query the problem?` reads the actual
+   schema and queries, then responds:
+   > "The `users` table is missing an index on `(org_id, last_active_at)`,
+   > which forces a sequential scan on every profile read. Caching would mask
+   > the problem but not fix it — and would introduce staleness for a workload
+   > that has strong read-your-writes expectations. Recommend adding the
+   > composite index first; reassess caching only if p95 is still high."
+
+3. **CS PhD checks the algorithmic side** — `/claude-phd-panel:cs` notices
+   the handler also does an O(n²) merge of friend lists in application code
+   and flags it as a separate, larger issue.
+
+4. **CEO synthesizes** — `/claude-c-suite:ceo` combines all three findings:
+   index first (cheap, correct), then refactor the merge (medium effort,
+   bigger win), defer caching (don't mask root causes).
+
+The pattern: **C-Suite identifies what to worry about; PhD Panel proves
+whether the proposed fix is actually the right one.**
 
 ## Related plugins
 

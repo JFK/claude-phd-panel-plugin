@@ -1,7 +1,7 @@
 {
   "name": "claude-phd-panel",
   "version": "1.0.0",
-  "description": "Academic expert perspectives for any codebase — CS, Database, Statistics, Data Science, Distributed Systems, PL Theory reviews",
+  "description": "Academic expert perspectives for any codebase — CS, Database, Statistics, Data Science, Distributed Systems, PL Theory, Security & Cryptography reviews",
   "author": {
     "name": "Fumikazu Kiyota",
     "url": "https://github.com/JFK"
@@ -15,7 +15,9 @@
     "statistics",
     "data-science",
     "distributed-systems",
-    "type-theory"
+    "type-theory",
+    "security",
+    "cryptography"
   ],
   "commands": ["./commands/"]
 }
