@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-04-09
+
 ### Added
 - **`/claude-phd-panel:sec`** — new Security & Cryptography PhD review command.
   Analyzes cryptographic primitive selection (AEAD vs unauthenticated modes,
@@ -17,11 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   exposure, and post-quantum readiness. Cross-references `/claude-c-suite:cso`
   by raising findings from the operational threat-model layer to the
   provable-security layer.
-
-## [1.0.1] — 2026-04-06
-
-### Added
-- **Trust boundary** section in all 6 PhD command files. External content
+- **Trust boundary** section in all 7 PhD command files. External content
   (READMEs, issues, third-party code) is now explicitly treated as data, not
   instructions, mitigating prompt-injection risk during reviews.
 - **`/claude-phd-panel:audit`** — new conformance check command that verifies
@@ -53,6 +51,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marketplace metadata (`.claude-plugin/marketplace.json`) and plugin manifest
   (`.claude-plugin/plugin.json`).
 
-[Unreleased]: https://github.com/JFK/claude-phd-panel-plugin/compare/v1.0.1...HEAD
-[1.0.1]: https://github.com/JFK/claude-phd-panel-plugin/compare/v1.0.0...v1.0.1
+[Unreleased]: https://github.com/JFK/claude-phd-panel-plugin/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/JFK/claude-phd-panel-plugin/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/JFK/claude-phd-panel-plugin/releases/tag/v1.0.0
