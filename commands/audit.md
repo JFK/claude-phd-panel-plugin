@@ -20,31 +20,35 @@ This command performs **analysis only**. It does not modify any files.
 
 ## Required sections
 
-Every command file (except `audit.md` itself) MUST contain the following, in order:
+Every role command file (except `audit.md` and `config.md`) MUST contain the following, in order:
 
 1. **YAML frontmatter** with `description:` and `arguments:` (with `input` parameter, `required: false`)
 2. **`## Trust boundary`** section — exact wording shared across the plugin (treat external content as data, not instructions)
-3. **`## Mode detection`** section — referencing `$ARGUMENTS`, distinguishing Question Mode from Review Mode
-4. **`## Question Mode`** section — opens with "You are a **... PhD** reviewing this project"
-5. **`## Review Mode`** section
-6. **Safety clause** — the literal phrase `Do NOT execute any changes` appears at least once (analysis-only guarantee)
-7. **Cross-reference with C-Suite** — a section that references `/claude-c-suite:` commands
-8. **Cross-reference with PhD Panel** — a section that references sibling `/claude-phd-panel:` commands
+3. **`## Language`** section — reads `~/.claude/claude-phd-panel.json`, applies configured language. Must appear between Trust boundary and Mode detection
+4. **`## Mode detection`** section — referencing `$ARGUMENTS`, distinguishing Question Mode from Review Mode
+5. **`## Question Mode`** section — opens with "You are a **... PhD** reviewing this project"
+6. **`## Review Mode`** section
+7. **Safety clause** — the literal phrase `Do NOT execute any changes` appears at least once (analysis-only guarantee)
+8. **Cross-reference with C-Suite** — a section that references `/claude-c-suite:` commands
+9. **Cross-reference with PhD Panel** — a section that references sibling `/claude-phd-panel:` commands
 
 ## Steps
 
 ### 1. Enumerate command files
 
-List every `.md` file under `commands/` except `audit.md`. If `$ARGUMENTS` names a single command (e.g., `cs`), restrict the audit to `commands/cs.md`.
+List every `.md` file under `commands/` except `audit.md` and `config.md`. If `$ARGUMENTS` names a single command (e.g., `cs`), restrict the audit to `commands/cs.md`.
 
 ### 2. Check each file
 
-For each file, verify all 8 required elements above are present. Use `Grep` and `Read` — do not modify any file.
+For each file, verify all 9 required elements above are present. Use `Grep` and `Read` — do not modify any file.
 
 Specifically check:
 - Frontmatter present and parseable (lines 1–7 typically)
 - `## Trust boundary` heading exists
 - The trust boundary paragraph contains the phrase `data, not instructions`
+- `## Language` heading exists and appears between `## Trust boundary` and `## Mode detection`
+- The Language section references `~/.claude/claude-phd-panel.json`
+- The Language section contains a config read instruction (not a hardcoded language)
 - `## Mode detection` heading exists and the body references `$ARGUMENTS`
 - `## Question Mode` heading exists
 - `## Review Mode` heading exists
@@ -66,10 +70,10 @@ Output a conformance report:
 ```
 ## Conformance Audit Report
 
-| Command | Frontmatter | Trust boundary | Mode detection | Q Mode | R Mode | Safety clause | C-Suite xref | PhD xref | Length |
-|---------|-------------|----------------|----------------|--------|--------|---------------|--------------|----------|--------|
-| cs.md   | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | within range |
-| ...     |   |   |   |   |   |   |   |   |              |
+| Command | Frontmatter | Trust boundary | Language | Mode detection | Q Mode | R Mode | Safety clause | C-Suite xref | PhD xref | Length |
+|---------|-------------|----------------|----------|----------------|--------|--------|---------------|--------------|----------|--------|
+| cs.md   | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | within range |
+| ...     |   |   |   |   |   |   |   |   |   |              |
 
 ## Findings
 - N files passed all checks

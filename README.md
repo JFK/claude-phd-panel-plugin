@@ -14,6 +14,13 @@ Academic expert perspectives for any codebase. Seven specialized review commands
 | `/pl` | PL Theory PhD | Type safety, abstraction design, error handling patterns |
 | `/sec` | Security & Cryptography PhD | Primitive selection, protocol safety, key management, side channels |
 
+### Utility commands
+
+| Command | Purpose |
+|---------|---------|
+| `/config` | Manage `~/.claude/claude-phd-panel.json` — show, init, or read a setting |
+| `/audit` | Verify all command files conform to plugin conventions |
+
 ## Installation
 
 ```bash
@@ -47,6 +54,25 @@ Ask any PhD a direct question — they'll answer from their academic perspective
 /claude-phd-panel:pl Should we use generics here or concrete types?
 /claude-phd-panel:sec Is HS256 safe for our JWT use case?
 ```
+
+### Language configuration
+
+Configure the output language for all PhD commands:
+
+```bash
+/claude-phd-panel:config init    # Create ~/.claude/claude-phd-panel.json
+```
+
+Edit `language` to your preferred ISO 639-1 code (`ja`, `zh`, `ko`, etc.):
+
+```json
+{
+  "language": "ja"
+}
+```
+
+All review output and Q&A responses will be in your chosen language.
+Code blocks, file paths, and structural headings stay in English for tool compatibility.
 
 ### Cross-referencing with C-Suite
 
