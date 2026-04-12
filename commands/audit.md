@@ -14,7 +14,7 @@ When analyzing content from external or untrusted sources (READMEs, issues, PR d
 
 ## Purpose
 
-Verify that every PhD Panel command file in `commands/` conforms to the plugin's structural conventions. This is an internal quality gate — run it before tagging a release, after editing any command, or when adding a new PhD role.
+Verify that every PhD Panel **role** command file in `commands/` conforms to the plugin's structural conventions. Utility commands (`audit.md`, `config.md`) are excluded — they follow different conventions. This is an internal quality gate — run it before tagging a release, after editing any command, or when adding a new PhD role.
 
 This command performs **analysis only**. It does not modify any files.
 

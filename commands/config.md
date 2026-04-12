@@ -26,9 +26,11 @@ Detect the mode from `$ARGUMENTS`:
 - If the input is a single word matching a known config key (currently: `language`) → **Get mode**
 - Otherwise (empty, `show`, or anything else) → **Show mode**
 
-Known config keys: `language`.
+Known config keys: `language`. The `version` field in the config file is informational only (tracks which plugin version stamped the file) and is not queryable via Get mode.
 
 For every mode, the config file lives at `~/.claude/claude-phd-panel.json`. Expand `~` to the user's home directory when calling Read or Write.
+
+**Null handling**: a key set to `null` is treated identically to a missing key — both resolve to the default value. Show and Get modes report `(source: default)` in either case, never printing `null` as an effective configured value.
 
 ---
 
@@ -108,7 +110,7 @@ Create the annotated template file at `~/.claude/claude-phd-panel.json` if and o
 
    ```json
    {
-     "_comment_version": "Stamped at the plugin version that generated this file. Informational only — not used for strict compatibility gating. Regenerate via /claude-phd-panel:config init after upgrading.",
+     "_comment_version": "Stamped at the plugin version that generated this file. Informational only — not used for strict compatibility gating. This value is set to the upcoming release version at the time of implementation; the plugin manifests (.claude-plugin/plugin.json, marketplace.json) are bumped at release tag time. Regenerate via /claude-phd-panel:config init after upgrading.",
      "version": "1.2.0",
 
      "_comment_language": "ISO 639-1 code for the default output language (en, ja, zh, ko, es, fr, de, ...). Remove this key or set it to null to revert to auto-detecting the language from the user's question.",
@@ -144,7 +146,7 @@ Print the effective value of a single config key.
    <key> = <value>  (source: config | default)
    ```
 
-3. If the file is missing or the key is not set in the config, print the default value:
+3. If the file is missing, the key is not set, or the key is set to `null`, print the default value:
 
    - `language` → `(auto-detect from question)`  (source: default)
 
