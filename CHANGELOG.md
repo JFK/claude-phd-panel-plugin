@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`/claude-phd-panel:config`** — new config utility command (show/init/get) to manage
+  `~/.claude/claude-phd-panel.json`. Supports three modes: `show` (display effective
+  config), `init` (stamp annotated template), and `get <key>` (print a single setting).
+- **`## Language` section** in all 7 PhD role commands — config-driven output language
+  via `~/.claude/claude-phd-panel.json`. Set `language` to any ISO 639-1 code (e.g.,
+  `ja`, `zh`, `ko`) to receive review output and Q&A responses in that language. Code
+  blocks, file paths, and structural headings stay in English for tool compatibility.
+- **`/audit` update** — now verifies `## Language` section conformance as the 3rd
+  required section (between Trust boundary and Mode detection). Required sections
+  increased from 8 to 9. `config.md` added to audit exclusion list alongside `audit.md`.
+
 ## [1.1.0] — 2026-04-09
 
 ### Added
