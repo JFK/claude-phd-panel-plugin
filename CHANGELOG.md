@@ -7,6 +7,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-12-22
+
+### Added
+- **`/claude-phd-panel:perf`** — new Systems & Performance PhD review command.
+  Audits measurement methodology (benchmark validity, coordinated omission),
+  latency and queueing (percentiles, pool sizing, tail amplification,
+  backpressure), memory hierarchy and allocation behavior, I/O and blocking,
+  and the scalability and capacity model. Labels each finding **measured** or
+  **predicted**. Never runs benchmarks itself.
+- **`/claude-phd-panel:formal`** — new Formal Methods PhD review command.
+  Audits stated and implied invariants, state machine correctness, safety and
+  liveness of concurrent and distributed protocols, termination, and how well
+  the verification strategy fits the cost of failure. A property violation is
+  reported as confirmed only with a counterexample trace.
+- **`/claude-phd-panel:panel`** — routes a question to the single most relevant
+  PhD, states the routing, and answers through that lens.
+- **`/claude-phd-panel:chair`** — synthesizes the findings of the PhD commands
+  run in the session: merges duplicates, keeps disagreements visible, and
+  produces one prioritized list. Adds no analysis of its own.
+- **Findings rules** in every role command: each finding cites `file:line` and
+  is marked confirmed or suspected, states whether it matters at the project's
+  scale, sections outside the project's domain say `Not applicable`, and large
+  codebases get a stated coverage note.
+- **`scripts/audit.sh`** and a GitHub Actions workflow — the structural checks
+  of `/claude-phd-panel:audit` as a deterministic script that runs on every
+  pull request.
+- **`/cs` scopes** — `algorithms`, `data-structures`, `concurrency`, or a file
+  path, matching the scope keywords the other PhDs already accepted.
+
+### Changed
+- `/audit` now requires 10 elements per role command (adds the findings rules
+  block), requires sibling references in the full `/claude-phd-panel:<name>`
+  form, and checks that `/panel` and `/chair` list every role.
+- Existing PhDs cross-reference `/perf` and `/formal` where their domains meet.
+- README documents the scope keywords of every command.
+
+### Fixed
+- Sibling cross-references in all seven role commands were written as bare
+  `/cs`, `/db`, etc., which is not an invocable command name and did not
+  satisfy the audit's own namespace rule.
+- `/cs owner/repo` had no instructions for reading a remote repository. It now
+  reads through `gh` or a shallow clone into a temporary directory, without
+  touching the working tree or running the remote code.
+- README claimed the commands gather issues and milestones through `gh`; they
+  do not. The design principle now states what the commands actually read.
+
 ## [1.2.0] — 2026-04-12
 
 ### Added
@@ -65,7 +111,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Marketplace metadata (`.claude-plugin/marketplace.json`) and plugin manifest
   (`.claude-plugin/plugin.json`).
 
-[Unreleased]: https://github.com/JFK/claude-phd-panel-plugin/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/JFK/claude-phd-panel-plugin/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/JFK/claude-phd-panel-plugin/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/JFK/claude-phd-panel-plugin/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/JFK/claude-phd-panel-plugin/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/JFK/claude-phd-panel-plugin/releases/tag/v1.0.0
