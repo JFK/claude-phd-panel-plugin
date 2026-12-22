@@ -136,6 +136,12 @@ Evaluate:
 
 ### 8. Present findings
 
+Apply these rules to every finding:
+- **Evidence**: cite `file:line` for each finding and mark it **confirmed** (you read the code and traced the behavior) or **suspected** (inferred from naming, structure, or a partial read). Never present a suspicion as a fact.
+- **Scale relevance**: say whether the finding matters at the project's current or expected scale, not only in theory.
+- **Not applicable**: if the project has nothing in a section's domain, write `Not applicable — <one-line reason>` under that heading instead of inventing findings.
+- **Coverage**: on a large codebase, prioritize entry points, hot paths, and recently changed files, and end the summary with one line stating what was and was not examined.
+
 Structure output as:
 
 ```
@@ -188,8 +194,9 @@ If any C-Suite commands (`/claude-c-suite:cto`, `/claude-c-suite:cso`, `/claude-
 ### 10. Cross-reference with PhD Panel views
 
 If other PhD Panel commands have been run in this session, cross-reference:
-- Do CS concerns (`/cs`) relate to query algorithm complexity?
-- Do distributed systems concerns (`/dist-sys`) affect consistency model choices?
-- Do statistics concerns (`/stats`) relate to data aggregation or sampling patterns?
+- Do CS concerns (`/claude-phd-panel:cs`) relate to query algorithm complexity?
+- Do distributed systems concerns (`/claude-phd-panel:dist-sys`) affect consistency model choices?
+- Do statistics concerns (`/claude-phd-panel:stats`) relate to data aggregation or sampling patterns?
+- Do performance concerns (`/claude-phd-panel:perf`) relate to query latency, connection pool sizing, or I/O behavior?
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.

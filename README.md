@@ -1,6 +1,6 @@
 # Claude PhD Panel Plugin
 
-Academic expert perspectives for any codebase. Seven specialized review commands that analyze your project from different research domain viewpoints.
+Academic expert perspectives for any codebase. Nine specialized review commands that analyze your project from different research domain viewpoints.
 
 ## Commands
 
@@ -13,6 +13,15 @@ Academic expert perspectives for any codebase. Seven specialized review commands
 | `/dist-sys` | Distributed Systems PhD | Consensus, fault tolerance, partition handling |
 | `/pl` | PL Theory PhD | Type safety, abstraction design, error handling patterns |
 | `/sec` | Security & Cryptography PhD | Primitive selection, protocol safety, key management, side channels |
+| `/perf` | Systems & Performance PhD | Measurement methodology, tail latency and queueing, memory and I/O behavior, capacity |
+| `/formal` | Formal Methods PhD | Invariants, state machine correctness, safety and liveness, model-checking candidates |
+
+### Panel commands
+
+| Command | Purpose |
+|---------|---------|
+| `/panel` | Routes a question to the single most relevant PhD and answers through that lens |
+| `/chair` | Synthesizes the findings of the PhDs run in this session — merges duplicates, surfaces disagreements, prioritizes |
 
 ### Utility commands
 
@@ -36,10 +45,29 @@ Run any command to get a full academic review:
 
 ```
 /claude-phd-panel:cs                   # Full CS review of current repo
-/claude-phd-panel:cs owner/repo        # Analyze a specific repo
+/claude-phd-panel:cs owner/repo        # Analyze a specific repo (cs only)
+/claude-phd-panel:cs concurrency       # Focus on one scope
 /claude-phd-panel:db schema            # Focus on schema design
 /claude-phd-panel:stats metrics        # Focus on metrics/experiments
+/claude-phd-panel:perf latency         # Focus on latency and queueing
+/claude-phd-panel:formal src/order/    # Focus on a path
 ```
+
+Each PhD accepts `full`, a file path, or its own scope keywords:
+
+| Command | Scope keywords |
+|---------|----------------|
+| `/cs` | `algorithms`, `data-structures`, `concurrency` |
+| `/db` | `schema`, `queries`, `migrations` |
+| `/stats` | `metrics`, `experiments`, `tests` |
+| `/ds` | `pipeline`, `features`, `evaluation`, `model` |
+| `/dist-sys` | `consistency`, `fault-tolerance`, `messaging` |
+| `/pl` | `types`, `errors`, `abstractions` |
+| `/sec` | `crypto`, `auth`, `secrets`, `protocols`, `keys` |
+| `/perf` | `latency`, `memory`, `io`, `benchmarks` |
+| `/formal` | `invariants`, `state-machines`, `protocols`, `tests` |
+
+Every finding cites `file:line` and is marked **confirmed** or **suspected**; sections with nothing to review say `Not applicable` instead of padding.
 
 ### Question mode
 
@@ -53,6 +81,25 @@ Ask any PhD a direct question — they'll answer from their academic perspective
 /claude-phd-panel:dist-sys Can this service handle network partitions?
 /claude-phd-panel:pl Should we use generics here or concrete types?
 /claude-phd-panel:sec Is HS256 safe for our JWT use case?
+/claude-phd-panel:perf Why does p99 latency degrade under load?
+/claude-phd-panel:formal Which invariants must the order state machine preserve?
+```
+
+### Not sure whom to ask
+
+```
+/claude-phd-panel:panel Is our retry logic safe under duplicate delivery?
+```
+
+`/panel` picks one PhD, says which and why, answers through that lens, and names a second opinion when another discipline would change the answer.
+
+### Synthesizing several reviews
+
+```
+/claude-phd-panel:db
+/claude-phd-panel:perf
+/claude-phd-panel:formal
+/claude-phd-panel:chair                # One prioritized list, disagreements kept visible
 ```
 
 ### Language configuration
@@ -123,8 +170,20 @@ whether the proposed fix is actually the right one.**
 - **Academic rigor** — Grounded in theory, not just best practices
 - **Cross-referencing** — Run multiple commands in one session; they reference each other's findings
 - **C-Suite compatible** — References C-Suite findings when both plugins are used together
-- **GitHub-native** — Uses `gh` CLI to gather issues, milestones, and commit history
+- **Evidence-labeled** — Every finding cites `file:line` and says whether it is confirmed or suspected
+- **Git-native** — Reads commit history with `git`; uses the `gh` CLI only to read a remote repo (`/cs owner/repo`)
 - **Universal** — No project-specific assumptions; works with any codebase
+
+## Development
+
+Role commands share a fixed structure. Check it before opening a pull request:
+
+```bash
+bash scripts/audit.sh          # all role commands
+bash scripts/audit.sh perf     # one command
+```
+
+The same script runs in CI. `/claude-phd-panel:audit` covers what a script cannot judge.
 
 ## License
 

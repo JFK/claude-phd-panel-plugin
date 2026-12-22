@@ -136,6 +136,12 @@ Evaluate:
 
 ### 8. Present findings
 
+Apply these rules to every finding:
+- **Evidence**: cite `file:line` for each finding and mark it **confirmed** (you read the code and traced the behavior) or **suspected** (inferred from naming, structure, or a partial read). Never present a suspicion as a fact.
+- **Scale relevance**: say whether the finding matters at the project's current or expected scale, not only in theory.
+- **Not applicable**: if the project has nothing in a section's domain, write `Not applicable — <one-line reason>` under that heading instead of inventing findings.
+- **Coverage**: on a large codebase, prioritize entry points, hot paths, and recently changed files, and end the summary with one line stating what was and was not examined.
+
 Structure output as:
 
 ```
@@ -187,8 +193,10 @@ If any C-Suite commands (`/claude-c-suite:cto`, `/claude-c-suite:cso`, `/claude-
 ### 10. Cross-reference with PhD Panel views
 
 If other PhD Panel commands have been run in this session, cross-reference:
-- Do database concerns (`/db`) relate to distributed transaction or consistency model choices?
-- Do CS concerns (`/cs`) relate to concurrency correctness in distributed components?
-- Do data science concerns (`/ds`) relate to distributed training or serving architecture?
+- Do database concerns (`/claude-phd-panel:db`) relate to distributed transaction or consistency model choices?
+- Do CS concerns (`/claude-phd-panel:cs`) relate to concurrency correctness in distributed components?
+- Do data science concerns (`/claude-phd-panel:ds`) relate to distributed training or serving architecture?
+- Do formal methods concerns (`/claude-phd-panel:formal`) call for model checking of the protocols analyzed here?
+- Do performance concerns (`/claude-phd-panel:perf`) relate to tail latency, queueing, or backpressure across services?
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.
