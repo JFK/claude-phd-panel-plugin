@@ -18,7 +18,7 @@ Verify that every PhD Panel **role** command file in `commands/` conforms to the
 
 This command performs **analysis only**. It does not modify any files.
 
-The same structural checks exist as a deterministic script, `scripts/audit.sh`, which runs in CI on every pull request. When the script is present, run it first (`bash scripts/audit.sh`) and report its result; then use the steps below for what a script cannot judge — wording quality, shared-text drift, and the conventions of a newly added role.
+The same structural checks exist as a deterministic script, `scripts/audit.sh`, which runs in CI on every pull request. It also runs `scripts/sync_shared.py --check`, which fails when a command's Trust boundary, Language, or findings-rules block differs from its single source in `shared/`. Shared wording is edited in `shared/` and stamped into the commands with `python3 scripts/sync_shared.py` — never edited per file. When the script is present, run it first (`bash scripts/audit.sh`) and report its result; then use the steps below for what a script cannot judge — wording quality, shared-text drift, and the conventions of a newly added role.
 
 ## Required sections
 

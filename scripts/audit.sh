@@ -94,6 +94,21 @@ for name in "${roles[@]}"; do
   { [ "$len" -ge "$lo" ] && [ "$len" -le "$hi" ]; } || warn "$name" "length $len lines is outside ±25% of the median ($median)"
 done
 
+# Every role must be routable by /panel and collected by /chair.
+if [ "$#" -eq 0 ]; then
+  for name in "${roles[@]}"; do
+    grep -q "^| \`/claude-phd-panel:$name\` |" commands/panel.md || fail "panel" "roster does not list /claude-phd-panel:$name"
+    grep -q "^Identify every PhD Panel command output.*\`$name\`" commands/chair.md || fail "chair" "collection step does not name \`$name\`"
+  done
+fi
+
+# Shared blocks must match their source in shared/.
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/sync_shared.py --check || failures=$((failures + 1))
+else
+  warn "shared" "python3 not found — shared-block sync check skipped"
+fi
+
 echo "---"
 echo "Checked ${#roles[@]} role command(s): $failures failure(s), $warnings warning(s)."
 [ "$failures" -eq 0 ]

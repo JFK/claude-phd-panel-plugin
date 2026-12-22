@@ -200,6 +200,13 @@ bash scripts/audit.sh perf     # one command
 
 The same script runs in CI. `/claude-phd-panel:audit` covers what a script cannot judge.
 
+The Trust boundary, Language, and findings-rules blocks are identical in every command and have one source each in `shared/`. To change that wording, edit the file in `shared/` and stamp it into the commands:
+
+```bash
+python3 scripts/sync_shared.py           # rewrite commands/*.md from shared/
+python3 scripts/sync_shared.py --check   # fail if any command has drifted (part of audit.sh)
+```
+
 ## License
 
 MIT
