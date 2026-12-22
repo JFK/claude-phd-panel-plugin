@@ -192,5 +192,6 @@ If other PhD Panel commands have been run in this session, cross-reference:
 - Do CS concerns (`/claude-phd-panel:cs`) affect the computational feasibility of recommended statistical methods?
 - Do database concerns (`/claude-phd-panel:db`) affect data quality or sampling integrity?
 - Do performance concerns (`/claude-phd-panel:perf`) relate to benchmark methodology — sample sizes, variance, and comparison validity?
+- Do numerical analysis concerns (`/claude-phd-panel:numerics`) affect the stability of the statistical computations reviewed here?
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.

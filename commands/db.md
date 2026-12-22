@@ -198,5 +198,6 @@ If other PhD Panel commands have been run in this session, cross-reference:
 - Do distributed systems concerns (`/claude-phd-panel:dist-sys`) affect consistency model choices?
 - Do statistics concerns (`/claude-phd-panel:stats`) relate to data aggregation or sampling patterns?
 - Do performance concerns (`/claude-phd-panel:perf`) relate to query latency, connection pool sizing, or I/O behavior?
+- Do numerical analysis concerns (`/claude-phd-panel:numerics`) about precision and scale match the numeric column types chosen here?
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.

@@ -1,7 +1,7 @@
 {
   "name": "claude-phd-panel",
   "version": "1.3.0",
-  "description": "Academic expert perspectives for any codebase — CS, Database, Statistics, Data Science, Distributed Systems, PL Theory, Security & Cryptography, Systems & Performance, Formal Methods reviews",
+  "description": "Academic expert perspectives for any codebase — CS, Database, Statistics, Data Science, Distributed Systems, PL Theory, Security & Cryptography, Systems & Performance, Formal Methods, Software Engineering, LLM Systems, HCI & Accessibility, Numerical Analysis, Privacy Engineering reviews",
   "author": {
     "name": "Fumikazu Kiyota",
     "url": "https://github.com/JFK"
@@ -20,6 +20,11 @@
     "cryptography",
     "performance",
     "formal-methods",
+    "software-engineering",
+    "llm",
+    "accessibility",
+    "numerical-analysis",
+    "privacy",
     "i18n",
     "multilingual"
   ],

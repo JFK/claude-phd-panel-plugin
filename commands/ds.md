@@ -207,5 +207,6 @@ If other PhD Panel commands have been run in this session, cross-reference:
 - Do database concerns (`/claude-phd-panel:db`) affect data quality or feature computation?
 - Do CS concerns (`/claude-phd-panel:cs`) relate to pipeline computational efficiency?
 - Do performance concerns (`/claude-phd-panel:perf`) relate to training or inference throughput and serving latency?
+- Do LLM systems concerns (`/claude-phd-panel:llm`) cover the evaluation of pretrained-model features that this review treats only as pipeline components?
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.

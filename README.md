@@ -1,6 +1,6 @@
 # Claude PhD Panel Plugin
 
-Academic expert perspectives for any codebase. Nine specialized review commands that analyze your project from different research domain viewpoints.
+Academic expert perspectives for any codebase. Fourteen specialized review commands that analyze your project from different research domain viewpoints.
 
 ## Commands
 
@@ -15,6 +15,11 @@ Academic expert perspectives for any codebase. Nine specialized review commands 
 | `/sec` | Security & Cryptography PhD | Primitive selection, protocol safety, key management, side channels |
 | `/perf` | Systems & Performance PhD | Measurement methodology, tail latency and queueing, memory and I/O behavior, capacity |
 | `/formal` | Formal Methods PhD | Invariants, state machine correctness, safety and liveness, model-checking candidates |
+| `/se` | Software Engineering Research PhD | Modularity and coupling, change hotspots from history, test adequacy |
+| `/llm` | NLP & LLM Systems PhD | Eval design, prompts and context, retrieval, agents and tools, judge validity |
+| `/hci` | HCI & Accessibility PhD | Usability heuristics, error recovery, cognitive load, WCAG, CLI and API ergonomics |
+| `/numerics` | Numerical Analysis PhD | Floating-point error, money arithmetic, rounding policy, stability, convergence |
+| `/privacy` | Privacy Engineering PhD | Personal data flows, minimization, re-identification risk, retention and deletion |
 
 ### Panel commands
 
@@ -66,6 +71,11 @@ Each PhD accepts `full`, a file path, or its own scope keywords:
 | `/sec` | `crypto`, `auth`, `secrets`, `protocols`, `keys` |
 | `/perf` | `latency`, `memory`, `io`, `benchmarks` |
 | `/formal` | `invariants`, `state-machines`, `protocols`, `tests` |
+| `/se` | `architecture`, `hotspots`, `tests`, `dependencies` |
+| `/llm` | `prompts`, `rag`, `evals`, `agents` |
+| `/hci` | `accessibility`, `errors`, `cli`, `api` |
+| `/numerics` | `floating-point`, `money`, `stability`, `convergence` |
+| `/privacy` | `data-flows`, `anonymization`, `retention`, `inference` |
 
 Every finding cites `file:line` and is marked **confirmed** or **suspected**; sections with nothing to review say `Not applicable` instead of padding.
 
@@ -83,6 +93,11 @@ Ask any PhD a direct question — they'll answer from their academic perspective
 /claude-phd-panel:sec Is HS256 safe for our JWT use case?
 /claude-phd-panel:perf Why does p99 latency degrade under load?
 /claude-phd-panel:formal Which invariants must the order state machine preserve?
+/claude-phd-panel:se Which modules are the riskiest to change, and why?
+/claude-phd-panel:llm Does our eval set actually measure what we ship?
+/claude-phd-panel:hci Where will a first-time user of this CLI get stuck?
+/claude-phd-panel:numerics Is it safe to store prices as floats here?
+/claude-phd-panel:privacy Is this analytics export really anonymous?
 ```
 
 ### Not sure whom to ask
