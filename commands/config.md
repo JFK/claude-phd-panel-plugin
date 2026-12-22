@@ -111,7 +111,7 @@ Create the annotated template file at `~/.claude/claude-phd-panel.json` if and o
    ```json
    {
      "_comment_version": "Stamped at the plugin version that generated this file. Informational only — not used for strict compatibility gating. This value is set to the upcoming release version at the time of implementation; the plugin manifests (.claude-plugin/plugin.json, marketplace.json) are bumped at release tag time. Regenerate via /claude-phd-panel:config init after upgrading.",
-     "version": "1.3.0",
+     "version": "1.4.0",
 
      "_comment_language": "ISO 639-1 code for the default output language (en, ja, zh, ko, es, fr, de, ...). Remove this key or set it to null to revert to auto-detecting the language from the user's question.",
      "language": "en"
