@@ -195,5 +195,6 @@ If other PhD Panel commands have been run in this session, cross-reference:
 - Do PL concerns (`/claude-phd-panel:pl`) about type safety offer a way to encode the invariants found here in types?
 - Do database concerns (`/claude-phd-panel:db`) about isolation levels and constraints affect which invariants the data layer can guarantee?
 - Do security concerns (`/claude-phd-panel:sec`) about protocol safety overlap with the properties analyzed here?
+- Do software engineering concerns (`/claude-phd-panel:se`) about test adequacy show which stated properties no test would catch if broken?
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.

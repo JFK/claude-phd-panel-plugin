@@ -210,5 +210,6 @@ If other PhD Panel commands have been run in this session, cross-reference:
 - Do distributed systems concerns (`/claude-phd-panel:dist-sys`) about consensus and message authentication overlap with protocol safety findings? (e.g., replay protection, freshness, key rotation under partition)
 - Do PL concerns (`/claude-phd-panel:pl`) about type-level guarantees relate to crypto API misuse resistance? (e.g., types that prevent nonce reuse, session-typed protocols)
 - Do formal methods concerns (`/claude-phd-panel:formal`) call for symbolic or computational verification of the protocols analyzed here?
+- Do privacy concerns (`/claude-phd-panel:privacy`) identify personal data whose protection depends on the primitives and key management reviewed here? (e.g., unkeyed hashes presented as anonymization)
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.

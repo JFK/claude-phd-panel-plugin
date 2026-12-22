@@ -183,5 +183,6 @@ If other PhD Panel commands have been run in this session, cross-reference:
 - Do PL theory concerns (`/claude-phd-panel:pl`) relate to abstraction or type safety findings?
 - Do performance concerns (`/claude-phd-panel:perf`) confirm with measurement that the asymptotic issues found here dominate in practice?
 - Do formal methods concerns (`/claude-phd-panel:formal`) identify invariants or concurrent protocols here that deserve a specification?
+- Do software engineering concerns (`/claude-phd-panel:se`) show that the correctness risks found here sit in frequently changed code?
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.

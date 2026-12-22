@@ -39,6 +39,11 @@ You are the **panel router** for the claude-phd-panel plugin. You pick the one P
 | `/claude-phd-panel:sec` | Security & Cryptography | primitives, protocols, key management, randomness, side channels |
 | `/claude-phd-panel:perf` | Systems & Performance | latency, throughput, memory behavior, I/O, benchmarks, capacity |
 | `/claude-phd-panel:formal` | Formal Methods | invariants, state machines, safety and liveness, model checking, property-based testing |
+| `/claude-phd-panel:se` | Software Engineering Research | modularity, coupling, change hotspots, test adequacy, dependency structure |
+| `/claude-phd-panel:llm` | NLP & LLM Systems | prompts, retrieval, evals, LLM judges, agents and tool use, model output handling |
+| `/claude-phd-panel:hci` | HCI & Accessibility | usability, error messages, cognitive load, WCAG conformance, CLI and API ergonomics |
+| `/claude-phd-panel:numerics` | Numerical Analysis | floating point, rounding, money arithmetic, numerical stability, convergence |
+| `/claude-phd-panel:privacy` | Privacy Engineering | personal data flows, minimization, anonymization, re-identification, retention and deletion |
 
 ## Steps
 
@@ -55,6 +60,11 @@ Choose exactly one PhD from the roster. Tie-breakers for common overlaps:
 - "Is this query slow" → `db` when the cause is likely the plan or schema, `perf` when it is pooling, I/O, or load
 - "Is this experiment valid" → `stats`; "is this model evaluation valid" → `ds`
 - "Is this auth flow safe" → `sec`; "can the type system prevent this misuse" → `pl`
+- "Is this model evaluation valid" → `ds` for models the project trains, `llm` for features built on a pretrained or hosted language model
+- "Is this data protected" → `sec` for encryption, keys, and access; `privacy` for what is collected, where it flows, and whether it can be re-identified
+- "Is this module well designed" → `se` for boundaries, coupling, and change risk; `pl` for the types and abstractions inside it; `cs` for whether the algorithm is right
+- "Is this calculation right" → `numerics` for precision, rounding, and stability; `cs` for overflow and edge cases in the logic; `stats` for whether the method is the right one
+- "Is this API easy to use" → `hci` for learnability and error messages; `pl` for making misuse a type error
 
 If the question does not fit any discipline (product, cost, legal, staffing), say so in one sentence, suggest `/claude-c-suite:ask` if that plugin is installed, and stop.
 

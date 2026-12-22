@@ -199,5 +199,6 @@ If other PhD Panel commands have been run in this session, cross-reference:
 - Do distributed systems concerns (`/claude-phd-panel:dist-sys`) relate to type safety at service boundaries?
 - Do database concerns (`/claude-phd-panel:db`) relate to type-safe query construction or ORM patterns?
 - Do formal methods concerns (`/claude-phd-panel:formal`) identify invariants that the type system could encode instead of leaving to runtime checks?
+- Do software engineering concerns (`/claude-phd-panel:se`) about coupling and change hotspots point at the abstractions that most need redesign?
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.

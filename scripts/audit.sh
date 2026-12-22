@@ -74,7 +74,7 @@ for name in "${roles[@]}"; do
   grep -q '/claude-c-suite:' "$f" || fail "$name" "C-Suite cross-reference names no /claude-c-suite: command"
   grep -q 'Cross-reference with PhD Panel' "$f" || fail "$name" "missing PhD Panel cross-reference section"
   grep -q '/claude-phd-panel:' "$f" || fail "$name" "PhD Panel cross-reference names no /claude-phd-panel: command"
-  if grep -qE '`/(cs|db|stats|ds|dist-sys|pl|sec|perf|formal)`' "$f"; then
+  if grep -qE '`/(cs|db|stats|ds|dist-sys|pl|sec|perf|formal|se|llm|hci|numerics|privacy)`' "$f"; then
     fail "$name" "sibling command referenced without the /claude-phd-panel: namespace"
   fi
   # Every namespaced sibling reference must point at an existing command file.

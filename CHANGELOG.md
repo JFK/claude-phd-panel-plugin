@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`/claude-phd-panel:se`** — Software Engineering Research PhD. Reviews
+  modularity and coupling, change hotspots computed from `git` history, test
+  adequacy (assertion strength, fault detection), dependency structure, and
+  process evidence. History-based claims come with the command that produced
+  them; findings are per area, never per contributor.
+- **`/claude-phd-panel:llm`** — NLP & LLM Systems PhD. Reviews evaluation
+  design, prompt and context construction, retrieval quality, agent and
+  tool-use reliability, and output handling and judge validity. Labels findings
+  **evaluated** or **inferred**. Covers systems built on pretrained or hosted
+  models; training pipelines stay with `/ds`.
+- **`/claude-phd-panel:hci`** — HCI & Accessibility PhD. Heuristic evaluation
+  of core flows, error prevention and recovery, cognitive load, WCAG
+  conformance, and CLI/API ergonomics. Labels findings **observed** or
+  **heuristic**.
+- **`/claude-phd-panel:numerics`** — Numerical Analysis PhD. Reviews numeric
+  types and conversions, monetary arithmetic and rounding policy,
+  floating-point error, stability and conditioning, and convergence. A defect
+  is confirmed only with a witness input or an error bound.
+- **`/claude-phd-panel:privacy`** — Privacy Engineering PhD. Reviews the
+  personal-data inventory, data flows, anonymization claims and
+  re-identification risk, aggregate and model leakage, and retention and
+  deletion. States the adversary for each finding and never reproduces
+  personal data in its output. Cryptography and access control stay with `/sec`.
+
+### Changed
+- `/panel` roster and tie-breakers, and `/chair` collection and priority order,
+  cover the five new roles.
+- Existing PhDs cross-reference the new roles where their domains meet.
+
 ## [1.3.0] — 2026-12-22
 
 ### Added
