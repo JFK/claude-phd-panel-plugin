@@ -1,6 +1,6 @@
 {
   "name": "claude-phd-panel",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Academic expert perspectives for any codebase — CS, Database, Statistics, Data Science, Distributed Systems, PL Theory, Security & Cryptography, Systems & Performance, Formal Methods, Software Engineering, LLM Systems, HCI & Accessibility, Numerical Analysis, Privacy Engineering reviews",
   "author": {
     "name": "Fumikazu Kiyota",
