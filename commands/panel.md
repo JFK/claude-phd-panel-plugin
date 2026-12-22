@@ -18,7 +18,7 @@ Before producing any output, read `~/.claude/claude-phd-panel.json` if it exists
 
 **Translate**: prose, explanations, action items, recommendations, analysis narrative.
 
-**Keep in English**: code blocks, file paths, CLI commands, technical identifiers, and the structural headings in the output template below.
+**Keep in English**: code blocks, file paths, CLI commands, technical identifiers, issue titles quoted verbatim, and the structural section headings in the output format templates below (e.g., `## Routed to`, table column names) — this keeps the output grep-able and tool-parseable.
 
 ---
 

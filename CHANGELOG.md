@@ -36,6 +36,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `/panel` roster and tie-breakers, and `/chair` collection and priority order,
   cover the five new roles.
 - Existing PhDs cross-reference the new roles where their domains meet.
+- The Trust boundary, Language, and findings-rules blocks now have a single
+  source in `shared/`. `scripts/sync_shared.py` stamps them into every command,
+  and `scripts/audit.sh` fails when a command drifts from the source or when a
+  role is missing from the `/panel` roster or the `/chair` collection step.
+- `/panel` and `/chair` use the same Language wording as the role commands.
 
 ## [1.3.0] — 2026-12-22
 
