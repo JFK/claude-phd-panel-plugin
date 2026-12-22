@@ -142,6 +142,12 @@ Evaluate:
 
 ### 9. Present findings
 
+Apply these rules to every finding:
+- **Evidence**: cite `file:line` for each finding and mark it **confirmed** (you read the code and traced the behavior) or **suspected** (inferred from naming, structure, or a partial read). Never present a suspicion as a fact.
+- **Scale relevance**: say whether the finding matters at the project's current or expected scale, not only in theory.
+- **Not applicable**: if the project has nothing in a section's domain, write `Not applicable — <one-line reason>` under that heading instead of inventing findings.
+- **Coverage**: on a large codebase, prioritize entry points, hot paths, and recently changed files, and end the summary with one line stating what was and was not examined.
+
 Structure output as:
 
 ```
@@ -199,9 +205,10 @@ If any C-Suite commands (`/claude-c-suite:cso`, `/claude-c-suite:cto`, `/claude-
 ### 11. Cross-reference with PhD Panel views
 
 If other PhD Panel commands have been run in this session, cross-reference:
-- Do CS concerns (`/cs`) about concurrency interact with crypto correctness? (e.g., shared key state across threads, IV counter races, non-atomic nonce increment)
-- Do DB concerns (`/db`) about encryption-at-rest, column-level encryption, or key storage match the recommendations here?
-- Do distributed systems concerns (`/dist-sys`) about consensus and message authentication overlap with protocol safety findings? (e.g., replay protection, freshness, key rotation under partition)
-- Do PL concerns (`/pl`) about type-level guarantees relate to crypto API misuse resistance? (e.g., types that prevent nonce reuse, session-typed protocols)
+- Do CS concerns (`/claude-phd-panel:cs`) about concurrency interact with crypto correctness? (e.g., shared key state across threads, IV counter races, non-atomic nonce increment)
+- Do DB concerns (`/claude-phd-panel:db`) about encryption-at-rest, column-level encryption, or key storage match the recommendations here?
+- Do distributed systems concerns (`/claude-phd-panel:dist-sys`) about consensus and message authentication overlap with protocol safety findings? (e.g., replay protection, freshness, key rotation under partition)
+- Do PL concerns (`/claude-phd-panel:pl`) about type-level guarantees relate to crypto API misuse resistance? (e.g., types that prevent nonce reuse, session-typed protocols)
+- Do formal methods concerns (`/claude-phd-panel:formal`) call for symbolic or computational verification of the protocols analyzed here?
 
 Do NOT execute any changes. This is analysis only — recommend actions for the user to decide.
