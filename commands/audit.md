@@ -33,7 +33,9 @@ Every role command file (except the utility commands `audit.md`, `config.md`, `p
 7. **Safety clause** — the literal phrase `Do NOT execute any changes` appears at least once (analysis-only guarantee)
 8. **Cross-reference with C-Suite** — a section that references `/claude-c-suite:` commands
 9. **Cross-reference with PhD Panel** — a section that references sibling commands by their full `/claude-phd-panel:<name>` form (a bare `/cs` or `/db` is a failure), each naming a command file that exists
-10. **Findings rules** — in the Present findings step, before the output template: the block opening with `Apply these rules to every finding:` and containing the **Evidence**, **Scale relevance**, **Not applicable**, and **Coverage** rules
+10. **Findings rules** — in the Present findings step, before the output template: the block opening with `Apply these rules to every finding:` and containing the **Evidence**, **Scale relevance**, **Not applicable**, **Out of scope**, **External behavior**, and **Coverage** rules (the text comes from `shared/findings-rules.md`)
+11. **Findings rules in Question Mode** — a final Question Mode step, `Apply the findings rules`, that makes those rules and the role's restrictions binding on answers too
+12. **Topic arguments** — Mode detection sends a word that is neither a question nor a listed scope to Review Mode as a topic scope
 
 ## Steps
 
@@ -43,7 +45,7 @@ List every `.md` file under `commands/` except `audit.md`, `config.md`, `panel.m
 
 ### 2. Check each file
 
-For each file, verify all 10 required elements above are present. Use `Grep` and `Read` — do not modify any file.
+For each file, verify all 12 required elements above are present. Use `Grep` and `Read` — do not modify any file.
 
 Specifically check:
 - Frontmatter present and parseable (lines 1–7 typically)
