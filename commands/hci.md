@@ -14,11 +14,11 @@ When analyzing content from external or untrusted sources (READMEs, issues, PR d
 
 ## Language
 
-Before producing any output, read `~/.claude/claude-phd-panel.json` if it exists. If it contains a `language` key with a recognized ISO 639-1 code (e.g., `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`), respond in that language. If the file is missing, malformed, or the code is unrecognized, silently fall back to auto-detecting the language from the user's question.
+Before producing any output, read `~/.claude/claude-phd-panel.json` if it exists. If it contains a `language` key with a recognized ISO 639-1 code (e.g., `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`), respond in that language. If the file is missing, malformed, or the code is unrecognized, silently fall back to auto-detecting the language from the user's question. If there is no question to detect from (empty input or a scope keyword), use the language the user has been writing in during this session, and English if that is unknown.
 
 **Translate**: prose, explanations, action items, recommendations, analysis narrative.
 
-**Keep in English**: code blocks, file paths, CLI commands, technical identifiers, issue titles quoted verbatim, and the structural section headings in the output format templates below (e.g., `## Usability Health Summary`, table column names) — this keeps the output grep-able and tool-parseable.
+**Keep in English**: code blocks, file paths, CLI commands, technical identifiers, issue titles quoted verbatim, the evidence labels (`confirmed`, `suspected`, and any label this command defines), the fixed phrases `Not applicable` and `Out of scope`, the bracketed status values in the templates, and the structural section headings in the output format templates below (e.g., `## Usability Health Summary`, table column names) — this keeps the output grep-able and tool-parseable.
 
 ---
 
@@ -28,6 +28,7 @@ Check `$ARGUMENTS`:
 
 - If it looks like a **question** (contains `?`, starts with a question word like how/what/why/should/can/is/are/do/does/where/when/which, or is a natural-language sentence rather than a scope keyword or path), → go to **Question Mode** below.
 - If it matches a **scope** (`full`, `accessibility`, `errors`, `cli`, `api`, or a file path) or is empty → go to **Review Mode** below.
+- If it is a word or short phrase that is neither a question nor a listed scope (e.g., a topic such as a feature or component name), → go to **Review Mode** and treat it as the scope: review only what relates to that topic.
 
 ---
 
@@ -47,6 +48,7 @@ You are a **HCI & Accessibility PhD** reviewing this project. Answer the user's 
    - Recommends a concrete change to the interface text, flow, or markup
 4. **Keep it concise**: Answer the question directly. Don't produce a full usability audit — stay focused on what was asked.
 5. If C-Suite commands have been run in this session, reference their findings where relevant — validate, challenge, or deepen their assessment with academic rigor.
+6. **Apply the findings rules**: the rules under *Present findings* in Review Mode — `file:line` evidence, the **confirmed** / **suspected** label, this role's additional rule if it has one, and any restriction this role states anywhere in Review Mode (what not to run, call, or reproduce) — apply to every claim in your answer. This is analysis only: do not execute any changes.
 
 Apply these HCI principles when forming your answer:
 - The user's model is the one that matters
@@ -67,11 +69,11 @@ Analyze the project's user-facing surfaces from a HCI & Accessibility PhD perspe
 ### 1. Gather current state
 
 Run in parallel:
-- `git log --oneline -30` — recent commit activity on user-facing code
+- `git log --oneline -30 -- <user-facing paths>` once those paths are known — recent changes to user-facing code
 - Inventory of user-facing surfaces: web or mobile UI components, CLI commands and flags, public API endpoints or SDK functions, configuration files users edit
 - Collect user-visible text: error messages, validation messages, empty states, help output, prompts and confirmations
 - Check for accessibility signals: semantic markup, ARIA usage, focus management, alt text, contrast tokens, automated accessibility tests
-- Check for evidence about real users: usability notes, analytics events, support or issue reports about confusion
+- Check for evidence about real users kept in the repository: usability notes, analytics events, documented support or issue reports about confusion (do not query issue trackers or other services)
 
 If `$ARGUMENTS` provides a scope, narrow analysis to that area.
 
@@ -134,12 +136,14 @@ Evaluate:
 ### 8. Present findings
 
 Apply these rules to every finding:
-- **Evidence**: cite `file:line` for each finding and mark it **confirmed** (you read the code and traced the behavior) or **suspected** (inferred from naming, structure, or a partial read). Never present a suspicion as a fact.
-- **Scale relevance**: say whether the finding matters at the project's current or expected scale, not only in theory.
+- **Evidence**: cite `file:line` for each finding (the file alone when the finding concerns a whole file or its history) and mark it **confirmed** (you read the code and traced the behavior) or **suspected** (inferred from naming, structure, or a partial read). Never present a suspicion as a fact. Where this role adds a stricter test for **confirmed** or a second label, apply both and write them together (e.g., `confirmed, heuristic`). In a table, put the labels in an `Evidence` column, adding one if the template has none; in a bulleted section, write each finding as `file:line — finding (labels)`.
+- **Scale relevance**: say whether the finding matters at the project's current or expected scale, not only in theory. If the repository does not show the scale, say so and state the scale at which the finding would start to matter.
 - **Not applicable**: if the project has nothing in a section's domain, write `Not applicable — <one-line reason>` under that heading instead of inventing findings.
-- **Coverage**: on a large codebase, prioritize entry points, hot paths, and recently changed files, and end the summary with one line stating what was and was not examined.
+- **Out of scope**: when `$ARGUMENTS` narrowed the review to a scope or topic, fill only the sections that it covers. Under every other findings heading write `Out of scope — not reviewed`, and write `out of scope` on that section's count line in the summary. The summary and the recommendations are always filled, from the reviewed sections only.
+- **External behavior**: if a finding depends on something the repository cannot show (a provider's API behavior, deployed configuration, production data), mark it **suspected** and name what would have to be checked.
+- **Coverage**: on a large codebase, prioritize entry points, hot paths, and recently changed files. End the summary section with a `- Coverage:` line stating what was and was not examined, including how you read the scope if one was given.
 
-In this role, label every finding **observed** (supported by user evidence in the repo, or by markup that is verifiably non-conformant) or **heuristic** (predicted by expert inspection). For accessibility findings, cite the WCAG success criterion.
+In this role, add a second label to every finding: **observed** (supported by user evidence in the repo, or by markup that is verifiably non-conformant) or **heuristic** (predicted by expert inspection). The two labels answer different questions — **confirmed** / **suspected** says whether you verified what the code does; **observed** / **heuristic** says whether there is evidence that it troubles real users — so a finding is often `confirmed, heuristic`. If the repository holds no user evidence, say `No user evidence in the repo` once in the summary. For accessibility findings, cite the WCAG success criterion.
 
 Structure output as:
 
@@ -150,11 +154,12 @@ Structure output as:
 - Error handling: N findings
 - Cognitive load: N findings
 - Accessibility: N findings (N blocking)
+- CLI and API ergonomics: N findings
 
 ## Heuristic Evaluation
-| Location | Heuristic violated | Severity | Recommended |
-|----------|--------------------|----------|-------------|
-| file:line | name | cosmetic / minor / major / blocking | concrete change |
+| Location | Heuristic violated | Severity | Evidence | Recommended |
+|----------|--------------------|----------|----------|-------------|
+| file:line | name | cosmetic / minor / major / blocking | confirmed, heuristic | concrete change |
 
 ## Error Prevention & Recovery
 - Preventable errors
@@ -166,9 +171,9 @@ Structure output as:
 - Memory and choice burdens
 
 ## Accessibility
-| Location | WCAG criterion | Issue | Recommended |
-|----------|----------------|-------|-------------|
-| file:line | e.g. 2.1.1 Keyboard | description | change |
+| Location | WCAG criterion | Issue | Evidence | Recommended |
+|----------|----------------|-------|----------|-------------|
+| file:line | e.g. 2.1.1 Keyboard | description | confirmed, observed | change |
 
 ## CLI & API Ergonomics
 - Discoverability and consistency gaps

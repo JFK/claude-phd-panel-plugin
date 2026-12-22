@@ -75,7 +75,7 @@ Each PhD accepts `full`, a file path, or its own scope keywords:
 | `/llm` | `prompts`, `rag`, `evals`, `agents` |
 | `/hci` | `accessibility`, `errors`, `cli`, `api` |
 | `/numerics` | `floating-point`, `money`, `stability`, `convergence` |
-| `/privacy` | `data-flows`, `anonymization`, `retention`, `inference` |
+| `/privacy` | `inventory`, `data-flows`, `anonymization`, `retention`, `inference` |
 
 Every finding cites `file:line` and is marked **confirmed** or **suspected**; sections with nothing to review say `Not applicable` instead of padding.
 

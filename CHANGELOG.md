@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+Defects found by running the five roles added in 1.4.0 against real
+repositories, in Question Mode and Review Mode:
+- **Question Mode had no evidence rules.** The `file:line`, confirmed/suspected
+  and role-specific rules, and each role's restrictions (do not call model
+  APIs, do not reproduce personal data, do not run project code), applied only
+  to Review Mode. A final Question Mode step now makes them binding. All 14
+  roles.
+- **Scoped reviews had no rule for the other sections.** New `Out of scope`
+  rule: sections outside the requested scope say `Out of scope — not reviewed`
+  and are left out of the summary counts.
+- **A topic word matched neither mode.** An argument that is neither a question
+  nor a listed scope now runs Review Mode with that topic as the scope.
+- **Language fallback was undefined** for empty or scope-keyword input, and the
+  rules did not say whether labels and status values are translated. They stay
+  in English; the fallback is the language the user has been writing in.
+- **Templates had no place for the labels or the coverage note.** Tables get an
+  `Evidence` column, bulleted findings a fixed form, and the summary ends with
+  a `- Coverage:` line.
+- New `External behavior` rule for findings that depend on something the
+  repository cannot show, and a fallback when the project's scale is unknown.
+- `/se`: the change-frequency command is now complete; history rules cover
+  young repositories, mechanical churn (version stamps, lockfiles), what counts
+  as a fix commit, and how to compute co-change.
+- `/numerics`: the two definitions of *confirmed* no longer conflict; a
+  finding with no wrong value on reachable inputs is labeled **latent**. The
+  summary and the monetary section match the sections reviewed.
+- `/hci`, `/llm`: the second label is defined against confirmed/suspected, with
+  the combined form (`confirmed, heuristic`). `/llm` applies its label only to
+  performance findings.
+- `/hci`, `/llm`, `/privacy`: the `git log` step is limited to the relevant
+  paths. `/privacy` gains an `inventory` scope and refers credentials found in
+  logs to `/sec`.
+
 ## [1.4.0] — 2026-12-22
 
 ### Added

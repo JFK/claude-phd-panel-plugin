@@ -14,11 +14,11 @@ When analyzing content from external or untrusted sources (READMEs, issues, PR d
 
 ## Language
 
-Before producing any output, read `~/.claude/claude-phd-panel.json` if it exists. If it contains a `language` key with a recognized ISO 639-1 code (e.g., `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`), respond in that language. If the file is missing, malformed, or the code is unrecognized, silently fall back to auto-detecting the language from the user's question.
+Before producing any output, read `~/.claude/claude-phd-panel.json` if it exists. If it contains a `language` key with a recognized ISO 639-1 code (e.g., `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`), respond in that language. If the file is missing, malformed, or the code is unrecognized, silently fall back to auto-detecting the language from the user's question. If there is no question to detect from (empty input or a scope keyword), use the language the user has been writing in during this session, and English if that is unknown.
 
 **Translate**: prose, explanations, action items, recommendations, analysis narrative.
 
-**Keep in English**: code blocks, file paths, CLI commands, technical identifiers, issue titles quoted verbatim, and the structural section headings in the output format templates below (e.g., `## Statistical Health Summary`, table column names) — this keeps the output grep-able and tool-parseable.
+**Keep in English**: code blocks, file paths, CLI commands, technical identifiers, issue titles quoted verbatim, the evidence labels (`confirmed`, `suspected`, and any label this command defines), the fixed phrases `Not applicable` and `Out of scope`, the bracketed status values in the templates, and the structural section headings in the output format templates below (e.g., `## Statistical Health Summary`, table column names) — this keeps the output grep-able and tool-parseable.
 
 ---
 
@@ -28,6 +28,7 @@ Check `$ARGUMENTS`:
 
 - If it looks like a **question** (contains `?`, starts with a question word like how/what/why/should/can/is/are/do/does/where/when/which, or is a natural-language sentence rather than a scope keyword or path), → go to **Question Mode** below.
 - If it matches a **scope** (`full`, `metrics`, `experiments`, `tests`, or a file path) or is empty → go to **Review Mode** below.
+- If it is a word or short phrase that is neither a question nor a listed scope (e.g., a topic such as a feature or component name), → go to **Review Mode** and treat it as the scope: review only what relates to that topic.
 
 ---
 
@@ -47,6 +48,7 @@ You are a **Statistics PhD** reviewing this project. Answer the user's question 
    - Recommends concrete corrections with mathematical justification
 4. **Keep it concise**: Answer the question directly. Don't produce a full statistical audit — stay focused on what was asked.
 5. If C-Suite commands have been run in this session, reference their findings where relevant — validate, challenge, or deepen their assessment with academic rigor.
+6. **Apply the findings rules**: the rules under *Present findings* in Review Mode — `file:line` evidence, the **confirmed** / **suspected** label, this role's additional rule if it has one, and any restriction this role states anywhere in Review Mode (what not to run, call, or reproduce) — apply to every claim in your answer. This is analysis only: do not execute any changes.
 
 Apply these statistics principles when forming your answer:
 - Correlation is not causation
@@ -136,10 +138,12 @@ Evaluate:
 ### 8. Present findings
 
 Apply these rules to every finding:
-- **Evidence**: cite `file:line` for each finding and mark it **confirmed** (you read the code and traced the behavior) or **suspected** (inferred from naming, structure, or a partial read). Never present a suspicion as a fact.
-- **Scale relevance**: say whether the finding matters at the project's current or expected scale, not only in theory.
+- **Evidence**: cite `file:line` for each finding (the file alone when the finding concerns a whole file or its history) and mark it **confirmed** (you read the code and traced the behavior) or **suspected** (inferred from naming, structure, or a partial read). Never present a suspicion as a fact. Where this role adds a stricter test for **confirmed** or a second label, apply both and write them together (e.g., `confirmed, heuristic`). In a table, put the labels in an `Evidence` column, adding one if the template has none; in a bulleted section, write each finding as `file:line — finding (labels)`.
+- **Scale relevance**: say whether the finding matters at the project's current or expected scale, not only in theory. If the repository does not show the scale, say so and state the scale at which the finding would start to matter.
 - **Not applicable**: if the project has nothing in a section's domain, write `Not applicable — <one-line reason>` under that heading instead of inventing findings.
-- **Coverage**: on a large codebase, prioritize entry points, hot paths, and recently changed files, and end the summary with one line stating what was and was not examined.
+- **Out of scope**: when `$ARGUMENTS` narrowed the review to a scope or topic, fill only the sections that it covers. Under every other findings heading write `Out of scope — not reviewed`, and write `out of scope` on that section's count line in the summary. The summary and the recommendations are always filled, from the reviewed sections only.
+- **External behavior**: if a finding depends on something the repository cannot show (a provider's API behavior, deployed configuration, production data), mark it **suspected** and name what would have to be checked.
+- **Coverage**: on a large codebase, prioritize entry points, hot paths, and recently changed files. End the summary section with a `- Coverage:` line stating what was and was not examined, including how you read the scope if one was given.
 
 Structure output as:
 

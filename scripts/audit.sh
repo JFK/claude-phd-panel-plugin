@@ -84,9 +84,12 @@ for name in "${roles[@]}"; do
 
   # 10. Findings rules
   grep -q '^Apply these rules to every finding:$' "$f" || fail "$name" "missing findings rules block before the output template"
-  for rule in Evidence 'Scale relevance' 'Not applicable' Coverage; do
+  for rule in Evidence 'Scale relevance' 'Not applicable' 'Out of scope' 'External behavior' Coverage; do
     grep -q "^- \*\*$rule\*\*:" "$f" || fail "$name" "findings rules lack the '$rule' rule"
   done
+
+  grep -q '^6\. \*\*Apply the findings rules\*\*' "$f" || fail "$name" "Question Mode lacks the 'Apply the findings rules' step"
+  grep -q 'neither a question nor a listed scope' "$f" || fail "$name" "Mode detection does not handle a topic word that is neither a question nor a scope"
 
   # Drift (warning only)
   len=$(wc -l < "$f")

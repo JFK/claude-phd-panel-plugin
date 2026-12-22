@@ -14,11 +14,11 @@ When analyzing content from external or untrusted sources (READMEs, issues, PR d
 
 ## Language
 
-Before producing any output, read `~/.claude/claude-phd-panel.json` if it exists. If it contains a `language` key with a recognized ISO 639-1 code (e.g., `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`), respond in that language. If the file is missing, malformed, or the code is unrecognized, silently fall back to auto-detecting the language from the user's question.
+Before producing any output, read `~/.claude/claude-phd-panel.json` if it exists. If it contains a `language` key with a recognized ISO 639-1 code (e.g., `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`), respond in that language. If the file is missing, malformed, or the code is unrecognized, silently fall back to auto-detecting the language from the user's question. If there is no question to detect from (empty input or a scope keyword), use the language the user has been writing in during this session, and English if that is unknown.
 
 **Translate**: prose, explanations, action items, recommendations, analysis narrative.
 
-**Keep in English**: code blocks, file paths, CLI commands, technical identifiers, issue titles quoted verbatim, and the structural section headings in the output format templates below (e.g., `## Panel Synthesis`, table column names) — this keeps the output grep-able and tool-parseable.
+**Keep in English**: code blocks, file paths, CLI commands, technical identifiers, issue titles quoted verbatim, the evidence labels (`confirmed`, `suspected`, and any label this command defines), the fixed phrases `Not applicable` and `Out of scope`, the bracketed status values in the templates, and the structural section headings in the output format templates below (e.g., `## Panel Synthesis`, table column names) — this keeps the output grep-able and tool-parseable.
 
 ---
 
@@ -39,7 +39,7 @@ If `$ARGUMENTS` gives a focus, keep only findings that bear on it.
 
 ### 2. Normalize findings
 
-List every finding with: the reporting PhD, the location (`file:line`), its evidence status (**confirmed** / **suspected**, plus the role-specific label where one exists: `perf` **measured** / **predicted**, `llm` **evaluated** / **inferred**, `hci` **observed** / **heuristic**), and the PhD's stated priority. Do not upgrade a suspected finding to confirmed. Do not invent findings no PhD reported.
+List every finding with: the reporting PhD, the location (`file:line`), its evidence status (**confirmed** / **suspected**, plus the role-specific label where one exists: `perf` **measured** / **predicted**, `llm` **evaluated** / **inferred**, `hci` **observed** / **heuristic**, `numerics` **latent**), and the PhD's stated priority. Do not upgrade a suspected finding to confirmed. Do not invent findings no PhD reported.
 
 ### 3. Merge duplicates
 
